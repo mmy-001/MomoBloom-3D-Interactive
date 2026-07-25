@@ -1,0 +1,16 @@
+node_modules/
+
+dist/
+demo-dist/
+demo-dist-original/
+demo-dist-smooth/
+output/
+releases/
+
+.playwright-cli/
+.vite/
+coverage/
+
+*.log
+.DS_Store
+Thumbs.db

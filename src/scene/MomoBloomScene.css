@@ -1,0 +1,97 @@
+.momo-bloom-scene {
+  position: relative;
+  width: min(100%, 941px);
+  aspect-ratio: 941 / 1672;
+  margin-inline: auto;
+  overflow: hidden;
+  isolation: isolate;
+  background: #dcecff;
+  container-type: inline-size;
+}
+
+.momo-bloom-scene__background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.momo-bloom-scene__screen {
+  position: absolute;
+  z-index: 1;
+  left: 10.0956%;
+  top: 1.8541%;
+  width: 79.8087%;
+  height: 96.4115%;
+  overflow: hidden;
+  border-radius: 9% / 4.2%;
+  touch-action: none;
+}
+
+.momo-bloom-scene__screen canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.momo-bloom-scene__hint {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 4.75%;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  translate: -50% 0;
+  padding: 0.62em 1em;
+  border: 1px solid rgb(255 255 255 / 48%);
+  border-radius: 999px;
+  color: rgb(248 252 255 / 92%);
+  background: rgb(48 95 137 / 34%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 30%),
+    0 8px 32px rgb(47 98 143 / 18%);
+  font: 500 clamp(9px, 1.7cqw, 15px) / 1 system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 8px rgb(42 80 113 / 50%);
+  backdrop-filter: blur(12px) saturate(1.2);
+  pointer-events: none;
+}
+
+.momo-bloom-scene__hint i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.momo-bloom-scene__error {
+  position: absolute;
+  z-index: 3;
+  inset: auto 16% 8%;
+  padding: 0.8em 1em;
+  border: 1px solid rgb(255 255 255 / 42%);
+  border-radius: 16px;
+  background: rgb(92 37 64 / 75%);
+  color: #fff8fb;
+  font: 600 clamp(11px, 2cqw, 16px) / 1.35 system-ui, sans-serif;
+  text-align: center;
+  backdrop-filter: blur(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .momo-bloom-scene *,
+  .momo-bloom-scene *::before,
+  .momo-bloom-scene *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
