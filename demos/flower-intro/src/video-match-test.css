@@ -1,0 +1,179 @@
+:root {
+  color-scheme: light;
+  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+  background: #eaf2ff;
+  color: #243454;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 35%, #fff 0 16%, transparent 50%),
+    linear-gradient(145deg, #dceaff, #f9fbff);
+}
+
+.test-shell {
+  display: grid;
+  width: min(100%, 520px);
+  justify-items: center;
+  gap: 14px;
+  padding: 14px;
+}
+
+.phone {
+  position: relative;
+  width: min(78vw, 390px);
+  aspect-ratio: 944 / 1668;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.page-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spirit-layer {
+  position: absolute;
+  inset: 12% -4% 10%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    ellipse 64% 56% at 50% 58%,
+    #000 38%,
+    rgba(0, 0, 0, 0.78) 56%,
+    transparent 84%
+  );
+  mask-image: radial-gradient(
+    ellipse 64% 56% at 50% 58%,
+    #000 38%,
+    rgba(0, 0, 0, 0.78) 56%,
+    transparent 84%
+  );
+  animation: spirit-entrance 8s cubic-bezier(0.2, 0.72, 0.2, 1) both;
+}
+
+#spirit-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.86;
+  mix-blend-mode: normal;
+  transform: translate3d(0, -22%, 0) scale(0.75);
+  transform-origin: 50% 60%;
+  -webkit-mask-image: radial-gradient(
+    ellipse 68% 62% at 50% 62%,
+    #000 40%,
+    rgba(0, 0, 0, 0.8) 60%,
+    transparent 88%
+  );
+  mask-image: radial-gradient(
+    ellipse 68% 62% at 50% 62%,
+    #000 40%,
+    rgba(0, 0, 0, 0.8) 60%,
+    transparent 88%
+  );
+  filter:
+    saturate(0.8)
+    hue-rotate(-4deg)
+    brightness(1.04)
+    contrast(1.06)
+    drop-shadow(0 0 16px rgba(154, 209, 255, 0.42));
+}
+
+.is-raw #spirit-video {
+  opacity: 1;
+  mix-blend-mode: normal;
+  filter: none;
+}
+
+.timing {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  background: rgba(239, 247, 255, 0.68);
+  color: rgba(35, 66, 112, 0.74);
+  font: 10px/1.2 Consolas, monospace;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(12px);
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  padding: 10px 15px;
+  border: 1px solid rgba(63, 93, 139, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #344a70;
+  font: 12px/1 "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(70, 100, 150, 0.1);
+}
+
+button:hover,
+button:focus-visible {
+  background: #fff;
+  outline: 2px solid rgba(77, 133, 204, 0.42);
+  outline-offset: 2px;
+}
+
+@keyframes spirit-entrance {
+  0% {
+    opacity: 0;
+    transform: translate3d(-7%, 8%, 0) scale(0.86);
+    filter: blur(10px);
+  }
+  10% {
+    opacity: 0.9;
+    filter: blur(1px);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(3%, -3%, 0) scale(1.02);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(7%, -8%, 0) scale(1.06);
+    filter: blur(4px);
+  }
+}
+
+@media (max-height: 760px) {
+  .phone {
+    width: min(65vw, 330px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spirit-layer {
+    animation: none;
+  }
+}

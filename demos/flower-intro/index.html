@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#eceaed" />
+    <title>水晶花 · 点击盛开实验</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="experience">
+      <canvas
+        id="flower-stage"
+        aria-label="点击或轻触，让水晶花从圆环逐帧盛开"
+      ></canvas>
+
+      <div class="title-mark">
+        <span id="flower-number">01 / 紫晶花</span>
+        <strong>点击盛开实验</strong>
+      </div>
+
+      <div class="hint">
+        <span class="hint-line" aria-hidden="true"></span>
+        <p><strong>点击 / 轻触</strong></p>
+        <p>让圆环变成花</p>
+      </div>
+
+      <div class="flower-switcher" aria-label="选择花朵素材">
+        <button type="button" data-flower="purple" aria-pressed="true">紫晶</button>
+        <button type="button" data-flower="pink" aria-pressed="false">粉晶</button>
+      </div>
+
+      <div class="status-line">
+        <span class="pulse" aria-hidden="true"></span>
+        <p id="load-status" role="status" aria-live="polite">正在准备紫晶花帧…</p>
+      </div>
+
+    </main>
+
+    <script type="module" src="./src/app.mjs"></script>
+  </body>
+</html>

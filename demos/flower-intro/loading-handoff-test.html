@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#e8f3ff" />
+    <title>小精灵 · 3D 加载承接试飞</title>
+    <link rel="stylesheet" href="./src/loading-handoff-test.css" />
+  </head>
+  <body>
+    <main class="test-shell">
+      <section
+        id="handoff-preview"
+        class="phone"
+        data-phase="intro"
+        data-stage="fetching"
+        aria-label="开场视频到 3D 场景的加载承接测试"
+      >
+        <img
+          class="room"
+          src="./assets/video-match/blue-room-page.png"
+          alt=""
+        />
+
+        <div class="intro-layer" aria-hidden="true">
+          <video
+            id="spirit-video"
+            muted
+            playsinline
+            preload="auto"
+            src="./assets/video-match/spirit-source.mp4"
+          ></video>
+        </div>
+
+        <section class="loading-layer" aria-hidden="true">
+          <div class="loader-lockup">
+            <img
+              class="loader-emblem"
+              src="./assets/video-match/crystal-cloud-loader.webp"
+              alt=""
+            />
+            <p id="loading-copy">正在连接精灵空间</p>
+            <div class="crystal-progress" aria-hidden="true">
+              <span></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="scene-layer" aria-hidden="true">
+          <img
+            src="./assets/video-match/spirit-in-cup-final.png"
+            alt="小精灵进入 3D 杯子场景后的参考效果"
+          />
+          <p>3D scene ready</p>
+        </section>
+
+        <section class="error-layer" aria-hidden="true">
+          <div class="error-glass">
+            <p>精灵空间暂时无法打开</p>
+            <button id="retry" type="button">重新连接</button>
+          </div>
+        </section>
+
+        <p id="handoff-status" class="sr-only" role="status" aria-live="polite">
+          正在播放开场动画
+        </p>
+      </section>
+
+      <nav class="controls" aria-label="加载测试模式">
+        <button id="slow-mode" class="is-active" type="button">模拟慢网络</button>
+        <button id="fast-mode" type="button">模拟快速网络</button>
+      </nav>
+      <p class="mode-note">慢速模式会显示加载舱；快速模式会在视频结束后直接进入场景。</p>
+    </main>
+
+    <script type="module" src="./src/loading-handoff.mjs"></script>
+  </body>
+</html>

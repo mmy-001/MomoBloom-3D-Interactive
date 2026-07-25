@@ -1,89 +1,100 @@
-# MomoBloom 3D Interactive
+# MomoBloom 页面效果源码合集
 
-可独立复用的 React / Three.js 3D 交互场景，包含：
+这个仓库保存三个已经独立验证过的网页效果。朋友克隆仓库后，可以分别运行它们，再在新的应用壳中编排页面顺序与交互逻辑。
 
-- 铃兰云朵精灵和云海太阳茶杯两个 GLB 模型
-- 用户提供的蓝色房间手机背景
-- 点击跳跃、果冻形变、长按反馈、粒子、Duang 音效和设备振动
-- 鼠标或触屏拖动旋转
-- 自适应手机画面定位和按需渲染
+> 当前仓库的目标是“保留每个效果的可复刻源码”，不是把三个页面强行耦合成一个成品应用。
 
-## 本地体验
+## 源码对应关系
+
+| Codex 任务 ID | 效果 | 源码位置 | 本地地址 |
+| --- | --- | --- | --- |
+| `019f9ab8-9baa-7cc1-aa06-387652e0ef8f` | 开场视频、小精灵过渡、2.5D 加载画面与真实加载状态衔接 | [`demos/flower-intro`](demos/flower-intro)；最终进入的 3D 场景位于仓库根目录 | `http://127.0.0.1:4173/loading-handoff-test.html` |
+| `019f9a92-55e1-7df0-bf67-342b079e90fd` | 紫花/粉花 720×720 帧序列动画，速度与清晰度版本 | [`demos/flower-intro`](demos/flower-intro) | `http://127.0.0.1:4173/` |
+| `019f9b0b-2dbe-7021-8bb0-608d5ba6accc` | 固定手机纸张底图、结构化数据格式化、中文手写文字动态渲染 | [`demos/handwriting-card`](demos/handwriting-card) | `http://127.0.0.1:4317/` |
+| — | 可复用 React / Three.js 小精灵 3D 场景 | 仓库根目录的 [`src`](src)、[`demo`](demo) 与 [`assets`](assets) | `http://127.0.0.1:4188/` |
+
+前两个任务共用 `demos/flower-intro`，因为双花动画后来被用作开场/加载衔接页面的一部分。它们不是缺失了两个目录，而是同一条视觉链路的两个阶段。
+
+## 一次克隆，分别运行
+
+环境要求：
+
+- Node.js 20 或更高版本
+- npm 10 或更高版本
+- 支持 WebGL 的现代浏览器
 
 ```powershell
-cd "E:\file+desktop\hac\3D\MomoBloom-3D-Interactive"
+git clone https://github.com/mmy-001/MomoBloom-3D-Interactive.git
+cd MomoBloom-3D-Interactive
 npm install
+```
+
+### 1. 运行 3D 场景
+
+```powershell
 npm run dev -- --port 4188
 ```
 
 - 完整演示：<http://127.0.0.1:4188/>
-- 可嵌入子页面：<http://127.0.0.1:4188/?embed=1>
-- 原画质预览：<http://127.0.0.1:4188/?embed=1&profile=quality>
+- 可嵌入页面：<http://127.0.0.1:4188/?embed=1>
+- 高画质预览：<http://127.0.0.1:4188/?embed=1&profile=quality>
 
-## 在其他 React 页面中引用
+### 2. 运行开场与双花动画
 
 ```powershell
-npm install "file:E:\file+desktop\hac\3D\MomoBloom-3D-Interactive"
+npm run demo:flower
 ```
 
-```tsx
-import { MomoBloomScene } from "momo-bloom-3d";
-import "momo-bloom-3d/style.css";
+- 双花动画：<http://127.0.0.1:4173/>
+- 开场/加载衔接：<http://127.0.0.1:4173/loading-handoff-test.html>
+- 视频匹配实验：<http://127.0.0.1:4173/video-match-test.html>
 
-export function MomoBloomPage() {
-  return (
-    <MomoBloomScene
-      performance="auto"
-      sound
-      vibration
-      onReady={() => console.log("MomoBloom ready")}
-    />
-  );
-}
+### 3. 运行手写卡片
+
+```powershell
+npm run demo:card
 ```
 
-单独使用一个模型：
+- 手写卡片：<http://127.0.0.1:4317/>
 
-```tsx
-import { InteractiveSpirit } from "momo-bloom-3d";
-import "momo-bloom-3d/style.css";
+## 给重构者的拼装边界
 
-<InteractiveSpirit model="spirit" height={560} />;
-```
-
-## 性能档位
-
-- `auto`：默认推荐。使用约 50% 几何量、1024 WebP 贴图和自适应 DPR。
-- `balanced`：进一步限制 DPR，适合低功耗设备。
-- `quality`：加载完整几何量和 2048 WebP 贴图，适合截图或高性能设备。
-
-场景静止时停止 WebGL 连续重绘；交互、弹跳、粒子和旋转期间自动恢复渲染。
-
-## 资源目录
+建议新增一个应用壳，只负责页面路由和状态编排，不要直接改坏三个已经验证过的效果：
 
 ```text
-assets/
-├─ backgrounds/blue-room-phone.png
-└─ models/
-   ├─ original/   原始 GLB，作为无损归档
-   ├─ quality/    完整几何 + 2048 WebP
-   └─ runtime/    默认运行时模型，约 50% 几何 + 1024 WebP
+开场视频/双花动画
+        ↓
+真实资源加载进度
+        ↓
+3D 场景首帧 onReady
+        ↓
+业务页面或手写卡片
 ```
 
-当前默认运行时模型：
+关键约定：
 
-- `spirit.optimized.glb`：1.07 MB（原始 36.06 MB）
-- `spirit-base.optimized.glb`：1.12 MB（原始 30.88 MB）
+- 3D 场景已有 `onReady`，页面只有在第一帧真实渲染后才进入完成状态。
+- 加载进度必须来自实际资源加载，不要用固定计时器伪造 100%。
+- 大模型只生成结构化文案；手写卡片的字体、换行、安全区域和墨色由前端确定性渲染。
+- 视频、帧序列、字体、底图和 GLB 运行资源已经随源码保存，运行时不依赖本机绝对路径。
+- API 密钥、Cloudflare Token 和模型密钥只能配置为本地或部署环境变量，不能提交进 Git。
 
-重新生成运行时模型：
+## 验证
 
 ```powershell
-npm run optimize:models
-npm run inspect:assets
+npm run verify
 ```
 
-## 浏览器说明
+这个命令会依次执行：
 
-- 浏览器会要求音效由第一次用户点击触发，这是正常的自动播放策略。
-- 振动只会在支持 `navigator.vibrate` 的移动设备上生效。
-- 若页面同时还有视频，建议让不可见的视频暂停，并优先使用 `performance="auto"`。
+- 3D 组件测试、类型检查和库构建；
+- 双花/开场 Demo 的测试；
+- 手写卡片 Demo 的测试。
+
+## 部署建议
+
+- GitHub：保存源码、版本历史和 Pull Request。
+- Cloudflare Workers Static Assets：部署最终拼装后的网页和 API。
+- Cloudflare R2：正式环境托管较大的视频、GLB 或用户上传文件。
+
+当前仓库先保留完整运行素材，确保朋友离线克隆后能够复刻效果。完成最终拼装后，可以把大体积媒体迁移到 R2，并在仓库中保留资源清单、校验值和上传脚本。

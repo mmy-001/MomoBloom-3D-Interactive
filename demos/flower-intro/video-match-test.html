@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>小精灵入场 · 色彩匹配测试</title>
+    <link rel="stylesheet" href="./src/video-match-test.css" />
+  </head>
+  <body>
+    <main class="test-shell">
+      <section class="phone" aria-label="首页小精灵动画测试">
+        <img
+          class="page-preview"
+          src="./assets/video-match/blue-room-page.png"
+          alt="冷蓝色房间首页"
+        />
+        <div class="spirit-layer" aria-hidden="true">
+          <video
+            id="spirit-video"
+            muted
+            playsinline
+            preload="auto"
+            src="./assets/video-match/spirit-source.mp4"
+          ></video>
+        </div>
+        <p id="timing" class="timing">正在读取视频…</p>
+      </section>
+
+      <nav class="controls" aria-label="测试控制">
+        <button id="replay" type="button">重播 8 秒入场</button>
+        <button id="compare" type="button" aria-pressed="false">查看原始颜色</button>
+      </nav>
+    </main>
+    <script type="module" src="./src/video-match.mjs"></script>
+  </body>
+</html>

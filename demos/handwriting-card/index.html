@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="把预生成的数据格式化为粉色复古纸张上的中文手写卡片。"
+    />
+    <title>一页回信 · 手写卡片 Demo</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='.9em' font-size='56'>✍</text></svg>"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="demo-shell">
+      <header class="intro">
+        <p class="eyebrow">LOCAL DATA · LIVE RENDER</p>
+        <h1>一页回信</h1>
+        <p>点击生成，让准备好的文字落到纸上。</p>
+      </header>
+
+      <section class="phone-stage" aria-label="手写卡片预览">
+        <img
+          class="phone-background"
+          src="/assets/paper-phone.png"
+          alt="粉色复古纸张手机背景"
+        />
+
+        <article class="paper-content" aria-live="polite">
+          <div class="ink-bloom" aria-hidden="true"></div>
+          <h2 id="card-title" class="card-title"></h2>
+          <div id="card-body" class="card-body"></div>
+          <p id="card-signature" class="card-signature"></p>
+          <p id="paper-message" class="paper-message"></p>
+        </article>
+      </section>
+
+      <section class="controls" aria-label="生成控制">
+        <button id="generate-card" type="button">
+          <span class="button-label">生成这页文字</span>
+          <span class="button-mark" aria-hidden="true">→</span>
+        </button>
+        <p id="status" class="status" role="status">
+          已载入空白底图，等待本地数据。
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/app.mjs"></script>
+  </body>
+</html>
