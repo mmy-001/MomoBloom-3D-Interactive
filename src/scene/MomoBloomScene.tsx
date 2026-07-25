@@ -21,10 +21,19 @@ import {
   MODEL_ANCHORS,
 } from "./sceneLayout";
 import { getSceneModels } from "./sceneModels";
+import {
+  CoupledModelRig,
+  type CoupledModelRigHandle,
+} from "./CoupledModelRig";
+import { worldDistanceToLocal } from "./coupledMotion";
 import { SceneRotationRig } from "./SceneRotationRig";
 import "./MomoBloomScene.css";
 
 type ModelStatus = "loading" | "ready" | "error";
+const SPIRIT_LOCAL_JUMP_HEIGHT = worldDistanceToLocal(
+  0.3,
+  MODEL_ANCHORS.spirit.scale,
+);
 
 export interface MomoBloomSceneProps {
   backgroundUrl?: string;
@@ -68,6 +77,11 @@ export function MomoBloomScene({
     "idle",
   );
   const readyNotifiedRef = useRef(false);
+  const carrierRef = useRef<CoupledModelRigHandle | null>(null);
+  const onReadyRef = useRef(onReady);
+  const onErrorRef = useRef(onError);
+  onReadyRef.current = onReady;
+  onErrorRef.current = onError;
   const sceneModels = getSceneModels(showSpirit);
   const resolvedBackground = useMemo(
     () => backgroundUrl ?? resolveBackgroundAsset(),
@@ -91,13 +105,26 @@ export function MomoBloomScene({
   const markReady = useCallback((model: MomoBloomModel) => {
     setStatuses((current) => ({ ...current, [model]: "ready" }));
   }, []);
-  const markError = useCallback(
-    (model: MomoBloomModel, error: Error) => {
-      setStatuses((current) => ({ ...current, [model]: "error" }));
-      onError?.(error);
-    },
-    [onError],
+  const markError = useCallback((model: MomoBloomModel, error: Error) => {
+    setStatuses((current) => ({ ...current, [model]: "error" }));
+    onErrorRef.current?.(error);
+  }, []);
+  const markSpiritReady = useCallback(() => markReady("spirit"), [markReady]);
+  const markCupReady = useCallback(
+    () => markReady("spirit-base"),
+    [markReady],
   );
+  const markSpiritError = useCallback(
+    (error: Error) => markError("spirit", error),
+    [markError],
+  );
+  const markCupError = useCallback(
+    (error: Error) => markError("spirit-base", error),
+    [markError],
+  );
+  const triggerCarrierJump = useCallback(() => {
+    carrierRef.current?.jump();
+  }, []);
 
   useEffect(() => {
     if (
@@ -105,9 +132,9 @@ export function MomoBloomScene({
       sceneModels.every((model) => statuses[model] === "ready")
     ) {
       readyNotifiedRef.current = true;
-      onReady?.();
+      onReadyRef.current?.();
     }
-  }, [onReady, sceneModels, statuses]);
+  }, [sceneModels, statuses]);
 
   return (
     <section
@@ -160,40 +187,45 @@ export function MomoBloomScene({
           />
           <Suspense fallback={null}>
             <SceneRotationRig>
-              {showSpirit && (
+              <CoupledModelRig ref={carrierRef}>
+                {showSpirit && (
+                  <group
+                    position={anchorToWorld("spirit")}
+                    scale={MODEL_ANCHORS.spirit.scale}
+                  >
+                    <SpiritGLTF
+                      decor={false}
+                      fitSize={1}
+                      maxJumpHeight={SPIRIT_LOCAL_JUMP_HEIGHT}
+                      modelUrl={spiritUrl}
+                      onError={markSpiritError}
+                      onInteractionStateChange={setInteractionState}
+                      onReady={markSpiritReady}
+                      sound={sound}
+                      vibration={vibration}
+                    />
+                  </group>
+                )}
                 <group
-                  position={anchorToWorld("spirit")}
-                  scale={MODEL_ANCHORS.spirit.scale}
+                  position={anchorToWorld("spirit-base")}
+                  rotation={[0, -0.08, 0]}
+                  scale={MODEL_ANCHORS["spirit-base"].scale}
                 >
                   <SpiritGLTF
                     decor={false}
                     fitSize={1}
-                    modelUrl={spiritUrl}
-                    onError={(error) => markError("spirit", error)}
+                    jelly={false}
+                    localJump={false}
+                    modelUrl={cupUrl}
+                    onActivate={triggerCarrierJump}
+                    onError={markCupError}
                     onInteractionStateChange={setInteractionState}
-                    onReady={() => markReady("spirit")}
+                    onReady={markCupReady}
                     sound={sound}
                     vibration={vibration}
                   />
                 </group>
-              )}
-              <group
-                position={anchorToWorld("spirit-base")}
-                rotation={[0, -0.08, 0]}
-                scale={MODEL_ANCHORS["spirit-base"].scale}
-              >
-                <SpiritGLTF
-                  decor={false}
-                  fitSize={1}
-                  jelly={false}
-                  modelUrl={cupUrl}
-                  onError={(error) => markError("spirit-base", error)}
-                  onInteractionStateChange={setInteractionState}
-                  onReady={() => markReady("spirit-base")}
-                  sound={sound}
-                  vibration={vibration}
-                />
-              </group>
+              </CoupledModelRig>
             </SceneRotationRig>
             <ContactShadows
               blur={2.8}

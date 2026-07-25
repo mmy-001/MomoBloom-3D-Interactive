@@ -35,6 +35,9 @@ export interface SpiritGLTFProps {
   vibration?: boolean;
   decor?: boolean;
   jelly?: boolean;
+  localJump?: boolean;
+  maxJumpHeight?: number;
+  onActivate?: () => void;
   onReady?: () => void;
   onError?: (error: Error) => void;
   onInteractionStateChange?: (state: "idle" | "active") => void;
@@ -160,6 +163,9 @@ export function SpiritGLTF({
   vibration = true,
   decor = true,
   jelly = true,
+  localJump = true,
+  maxJumpHeight = 0.5,
+  onActivate,
   onReady,
   onError,
   onInteractionStateChange,
@@ -279,8 +285,11 @@ export function SpiritGLTF({
       effectDeadlineRef.current = performance.now() + 4_000;
       invalidate();
       onInteractionStateChange?.("active");
+      onActivate?.();
 
-      jumpVelocityRef.current = 3;
+      if (localJump) {
+        jumpVelocityRef.current = 3;
+      }
 
       const jumpGroup = jumpGroupRef.current;
       if (jumpGroup) {
@@ -308,7 +317,9 @@ export function SpiritGLTF({
       beginPress,
       interaction,
       invalidate,
+      localJump,
       model,
+      onActivate,
       onInteractionStateChange,
       sound,
       triggerShiver,
@@ -363,7 +374,10 @@ export function SpiritGLTF({
       jumpVelocity += GRAVITY * safeDelta;
       jumpPosition += jumpVelocity * safeDelta;
 
-      if (jumpPosition <= FLOOR_Y) {
+      if (jumpPosition >= maxJumpHeight && jumpVelocity > 0) {
+        jumpPosition = maxJumpHeight;
+        jumpVelocity = 0;
+      } else if (jumpPosition <= FLOOR_Y) {
         const impactVelocity = Math.abs(jumpVelocity);
         jumpPosition = FLOOR_Y;
 

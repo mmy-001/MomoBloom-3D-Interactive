@@ -9,7 +9,11 @@ import * as THREE from "three";
 
 import {
   applyDragRotation,
+  type DragMomentum,
   isRotationSettled,
+  isMomentumSettled,
+  momentumFromDrag,
+  stepRotationMomentum,
   type DragRotation,
 } from "./dragRotation";
 
@@ -20,7 +24,9 @@ export function SceneRotationRig({ children }: PropsWithChildren) {
   const draggingRef = useRef(false);
   const pointerIdRef = useRef<number | null>(null);
   const previousPointRef = useRef({ x: 0, y: 0 });
+  const previousTimestampRef = useRef(0);
   const targetRef = useRef<DragRotation>({ pitch: 0, yaw: 0 });
+  const momentumRef = useRef<DragMomentum>({ pitch: 0, yaw: 0 });
   const invalidate = useThree((state) => state.invalidate);
 
   const releasePointer = useCallback(() => {
@@ -49,6 +55,8 @@ export function SceneRotationRig({ children }: PropsWithChildren) {
         x: event.nativeEvent.clientX,
         y: event.nativeEvent.clientY,
       };
+      previousTimestampRef.current = performance.now();
+      momentumRef.current = { pitch: 0, yaw: 0 };
       document.body.style.cursor = "grabbing";
       const target = event.target as EventTarget & {
         setPointerCapture?: (pointerId: number) => void;
@@ -73,12 +81,21 @@ export function SceneRotationRig({ children }: PropsWithChildren) {
         x: event.nativeEvent.clientX,
         y: event.nativeEvent.clientY,
       };
+      const now = performance.now();
+      const deltaX = nextPoint.x - previousPointRef.current.x;
+      const deltaY = nextPoint.y - previousPointRef.current.y;
       targetRef.current = applyDragRotation(
         targetRef.current,
-        nextPoint.x - previousPointRef.current.x,
-        nextPoint.y - previousPointRef.current.y,
+        deltaX,
+        deltaY,
+      );
+      momentumRef.current = momentumFromDrag(
+        deltaX,
+        deltaY,
+        (now - previousTimestampRef.current) / 1000,
       );
       previousPointRef.current = nextPoint;
+      previousTimestampRef.current = now;
       invalidate();
     },
     [invalidate],
@@ -101,6 +118,16 @@ export function SceneRotationRig({ children }: PropsWithChildren) {
     const group = groupRef.current;
     if (!group) return;
 
+    if (!draggingRef.current && !isMomentumSettled(momentumRef.current)) {
+      const next = stepRotationMomentum(
+        targetRef.current,
+        momentumRef.current,
+        delta,
+      );
+      targetRef.current = next.rotation;
+      momentumRef.current = next.momentum;
+    }
+
     group.rotation.x = THREE.MathUtils.damp(
       group.rotation.x,
       targetRef.current.pitch,
@@ -116,6 +143,7 @@ export function SceneRotationRig({ children }: PropsWithChildren) {
 
     if (
       draggingRef.current ||
+      !isMomentumSettled(momentumRef.current) ||
       !isRotationSettled(
         { pitch: group.rotation.x, yaw: group.rotation.y },
         targetRef.current,
