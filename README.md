@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | `019f9ab8-9baa-7cc1-aa06-387652e0ef8f` | 开场视频、小精灵过渡、2.5D 加载画面与真实加载状态衔接 | [`demos/flower-intro`](demos/flower-intro)；最终进入的 3D 场景位于仓库根目录 | `http://127.0.0.1:4173/loading-handoff-test.html` |
 | `019f9a92-55e1-7df0-bf67-342b079e90fd` | 紫花/粉花 720×720 帧序列动画，速度与清晰度版本 | [`demos/flower-intro`](demos/flower-intro) | `http://127.0.0.1:4173/` |
-| `019f9b0b-2dbe-7021-8bb0-608d5ba6accc` | 固定手机纸张底图、结构化数据格式化、中文手写文字动态渲染 | [`demos/handwriting-card`](demos/handwriting-card) | `http://127.0.0.1:4317/` |
+| `019f9b0b-2dbe-7021-8bb0-608d5ba6accc` | 语音转写清理、受控 Prompt、日记 JSON 校验、本地保存与蓝色手写卡片渲染 | [`demos/handwriting-card`](demos/handwriting-card) | `http://127.0.0.1:4317/` |
 | — | 可复用 React / Three.js 小精灵 3D 场景 | 仓库根目录的 [`src`](src)、[`demo`](demo) 与 [`assets`](assets) | `http://127.0.0.1:4188/` |
 
 前两个任务共用 `demos/flower-intro`，因为双花动画后来被用作开场/加载衔接页面的一部分。它们不是缺失了两个目录，而是同一条视觉链路的两个阶段。
@@ -55,7 +55,7 @@ npm run demo:flower
 npm run demo:card
 ```
 
-- 手写卡片：<http://127.0.0.1:4317/>
+- 语音日记手写卡片：<http://127.0.0.1:4317/>
 
 ## 给重构者的拼装边界
 
@@ -75,7 +75,7 @@ npm run demo:card
 
 - 3D 场景已有 `onReady`，页面只有在第一帧真实渲染后才进入完成状态。
 - 加载进度必须来自实际资源加载，不要用固定计时器伪造 100%。
-- 大模型只生成结构化文案；手写卡片的字体、换行、安全区域和墨色由前端确定性渲染。
+- 语音识别服务只提供原始转写；后端大模型按 `diary-card.v1` 返回结构化日记 JSON，前端负责校验、字号、换行、安全区域、墨色、动画与本地保存。
 - 视频、帧序列、字体、底图和 GLB 运行资源已经随源码保存，运行时不依赖本机绝对路径。
 - API 密钥、Cloudflare Token 和模型密钥只能配置为本地或部署环境变量，不能提交进 Git。
 

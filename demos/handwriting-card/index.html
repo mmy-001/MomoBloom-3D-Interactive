@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="把预生成的数据格式化为粉色复古纸张上的中文手写卡片。"
+      content="把语音转写提纯成结构化 JSON，并生成一页可保存的手写日记。"
     />
-    <title>一页回信 · 手写卡片 Demo</title>
+    <title>一页回声 · 语音日记 Demo</title>
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='.9em' font-size='56'>✍</text></svg>"
@@ -17,16 +17,16 @@
   <body>
     <main class="demo-shell">
       <header class="intro">
-        <p class="eyebrow">LOCAL DATA · LIVE RENDER</p>
-        <h1>一页回信</h1>
-        <p>点击生成，让准备好的文字落到纸上。</p>
+        <p class="eyebrow">VOICE → DIARY JSON</p>
+        <h1>把今天写成一页</h1>
+        <p>一句口语，整理成一篇安静的日记。</p>
       </header>
 
       <section class="phone-stage" aria-label="手写卡片预览">
         <img
           class="phone-background"
-          src="/assets/paper-phone.png"
-          alt="粉色复古纸张手机背景"
+          src="/assets/blue-floral-phone-blank-v2.png"
+          alt="蓝色花卉纸张手机背景"
         />
 
         <article class="paper-content" aria-live="polite">
@@ -39,13 +39,21 @@
       </section>
 
       <section class="controls" aria-label="生成控制">
+        <div class="flow-meta">
+          <span id="source-badge">本地模拟</span>
+          <span id="saved-count">已保存 0 篇</span>
+        </div>
         <button id="generate-card" type="button">
-          <span class="button-label">生成这页文字</span>
+          <span class="button-label">生成一篇日记</span>
           <span class="button-mark" aria-hidden="true">→</span>
         </button>
         <p id="status" class="status" role="status">
-          已载入空白底图，等待本地数据。
+          蓝色纸张已准备好，点击后模拟一次语音提纯。
         </p>
+        <details id="json-drawer" class="json-drawer" hidden>
+          <summary>查看本次 JSON</summary>
+          <pre id="json-output"></pre>
+        </details>
       </section>
     </main>
 

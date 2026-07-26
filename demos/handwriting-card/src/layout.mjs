@@ -16,6 +16,17 @@ export function getTitleSize(title) {
   return 48;
 }
 
+export function getDiaryTitleSize(title) {
+  const length = Array.from(title || "").length;
+  if (length <= 6) return 72;
+  if (length <= 9) return 60;
+  return 50;
+}
+
+export function getDiaryBodySize(lines) {
+  return Array.isArray(lines) && lines.length >= 3 ? 32 : 36;
+}
+
 export function getGlyphStyle(index, seed = 17) {
   return {
     rotate: ranged(index, seed, 1, -2.5, 2.5),

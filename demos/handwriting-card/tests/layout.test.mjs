@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  getDiaryBodySize,
+  getDiaryTitleSize,
   getGlyphStyle,
   getParagraphGlyphStyle,
   getTitleSize,
@@ -33,4 +35,15 @@ test("paragraph glyphs use a quieter variation", () => {
   const style = getParagraphGlyphStyle(12, 29);
   assert.ok(style.rotate >= -1.2 && style.rotate <= 1.2);
   assert.ok(style.offsetY >= -1.6 && style.offsetY <= 1.6);
+});
+
+test("uses three diary title size bands", () => {
+  assert.equal(getDiaryTitleSize("向前走呀"), 72);
+  assert.equal(getDiaryTitleSize("按照自己的节奏"), 60);
+  assert.equal(getDiaryTitleSize("允许自己慢慢向着光前进"), 50);
+});
+
+test("shrinks diary body only for three rows", () => {
+  assert.equal(getDiaryBodySize(["第一行", "第二行"]), 36);
+  assert.equal(getDiaryBodySize(["第一行", "第二行", "第三行"]), 32);
 });
